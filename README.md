@@ -1278,13 +1278,19 @@ Yang tersisa adalah koneksi dari gateway ke tetangga satu switchnya. Caranya ada
 
 Kemudian, kita melakukan pengecekan koneksi masuk dan keluar yang sudah diterapkan sebelumnya.
 
-![](/images/soal_19-zeruel-seele.png)
-![](/images/soal_19-armisael-port-9000.png)
-![](/images/soal_19-armisael-zeruel-gagal.png)
-![](/images/soal_19-lilith-port-9000.png)
-![](/images/soal_19-zeruel-lilith.png)
-![](/images/soal_19-armisal-lilith-gagal.png)
+Nyalakan port 9000:
+
 ![](/images/soal_19-zeruel-port-9000.png)
+![](/images/soal_19-lilith-port-9000.png)
+![](/images/soal_19-armisael-port-9000.png)
+
+Ping dari Armisael gagal:
+![](/images/soal_19-armisael-zeruel-gagal.png)
+![](/images/soal_19-armisal-lilith-gagal.png)
+
+Ping dari Zeruel berhasil:
+![](/images/soal_19-zeruel-seele.png)
+![](/images/soal_19-zeruel-lilith.png)
 
 ### Soal 20
 Uji kebakaran Geofront: NERV harus bisa dibangun ulang dengan cepat. Pilih tiga node sendiri, minimal satu router. Di tiap node, simpan dulu rule dengan iptables-save ke /root/<nama>.rules. Lalu hapus semua rule iptables termasuk tabel nat, dan hapus rute yang kamu tambahkan sendiri. Pulihkan rule dengan iptables-restore, dan pulihkan rute dengan /root/<nama>.sh. Lakukan pemulihan itu dua kali berturut-turut. Hasilnya harus sama: rule dan rute tidak dobel, dan node berfungsi seperti semula. Buktikan jumlah baris iptables -S dan iptables -t nat -S sama setelah pemulihan pertama dan kedua. Buktikan juga node itu berfungsi lagi.
@@ -1295,8 +1301,10 @@ Rules yang diterapkan adalah sebagai berikut.
 ```
 iptables -A INPUT -i lo -j ACCEPT
 iptables -A INPUT -p icmp -j ACCEPT
+```
 
 Setelah menerapkan rules tadi, kita lakukan penyimpanan dengan `iptables-save`.
+
 ```
 iptables-save > /root/archive-vault.rules
 ```
@@ -1311,6 +1319,7 @@ ip route
 ```
 
 Kemudian, kita menghapus rules beserta default routenya.
+
 ```
 iptables -F
 iptables -t nat -F
@@ -1320,6 +1329,7 @@ ip route del default via 10.81.4.97 dev eth0
 ![](/images/soal_20-archive-vault-delete.png)
 
 Untuk mengecek rules setelah menghapusnya:
+
 ```
 iptables -S
 iptables -t nat -S
@@ -1327,6 +1337,7 @@ ip route
 ```
 
 Setelah itu, kita lakukan pemulihan terhadap rules yang sudah dihapus.
+
 ```
 iptables-restore < /root/archive-vault.rules
 ip route replace default via 10.81.4.97 dev eth0
